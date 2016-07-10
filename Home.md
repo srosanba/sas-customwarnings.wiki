@@ -31,8 +31,8 @@ Maybe you've got some code that will only work in 9.4.
 
 ```
 data _null_
-   if &sysver < 9.4 then put
-      'W' 'ARNING: minimum SAS version for this program is 9.4.';
+   if &sysver < 9.4 then 
+      put 'W' 'ARNING: minimum SAS version for this program is 9.4.';
 run;
 ```
 
@@ -68,13 +68,13 @@ Sometimes you write code that's only meant to be in effect for a short time, aft
  
 ```
 data _null_;
-   if today() > '21oct2016'd then put
-      'W' 'ARNING: replace dummy treatment assignments with real ones.';
+   if today() > '21oct2016'd then 
+      put 'W' 'ARNING: replace dummy treatment assignments with real ones.';
 run;
 
 data _null_;
-   if today() > '21oct2016'd then put
-      'W' 'ARNING: analysis cutoff date is no longer valid.';
+   if today() > '21oct2016'd then 
+      put 'W' 'ARNING: analysis cutoff date is no longer valid.';
 run;
 ```
 
@@ -86,8 +86,8 @@ Sometimes we assume that a list of `BY` variables is going to uniquely identify 
 DATA test;
    set ts1;
    by usubjid sid1a;
-   if not (first.sid1a and last.sid1a) then put 
-      "WARN" "ING: Multiple TS1.SID1A records for " usubjid= sid1a=;
+   if not (first.sid1a and last.sid1a) then  
+      put "WARN" "ING: Multiple TS1.SID1A records for " usubjid= sid1a=;
 RUN;
 ```
 
@@ -130,14 +130,15 @@ The first data cut for a clinical trial often involves an empty dataset or two. 
 ```
 %macro dataempty(data);
 
+   %let numobs = 0;
    %let dsid = %sysfunc(open(&data.));
    %if &dsid %then %do;
       %let numobs = %sysfunc(attrn(&dsid.,nobs));
       %let rc = %sysfunc(close(&dsid.));
    %end;
 
-   %if &numobs > 0 %then %put 
-      %str(W)ARNING: dataset [&data] is not empty;
+   %if &numobs > 0 %then  
+      %put %str(W)ARNING: dataset [&data] is not empty;
 
 %mend dataempty;
 
@@ -149,14 +150,15 @@ The first data cut for a clinical trial often involves an empty dataset or two. 
 In the following example we expect all `USUBJID` values to be present in dataset `DM`. If we find a `USUBJID` value that is not in `DM`, we throw a WARNING.
 
 ```
-DATA LB_1 (drop=LBSEQ LBBLFL VISIT VISITNUM);
-   merge lab (in=inLB drop=studyid visitnum)
-         sdtm.dm (in=inDM)
-         ;
+DATA LB_1;
+   merge 
+      lab (in=inLB)
+      sdtm.dm (in=inDM)
+      ;
    by usubjid;
    if inLB;
-   if not (inDM) then put
-      'WAR' 'NING: Subject not in SDTM.DM datasets ' usubjid=; 
+   if not (inDM) then 
+      put 'WAR' 'NING: Subject not in SDTM.DM datasets ' usubjid=; 
 RUN;
 ```
 
@@ -227,8 +229,8 @@ The duplicate records check is common enough that you will probably want to make
       ;
    quit;
 
-   %if &sqlobs > 0 %then %put 
-      %str(W)ARNING: obs in [&data] are not uniquely identified by [&var].;
+   %if &sqlobs > 0 %then  
+      %put %str(W)ARNING: obs in [&data] are not uniquely identified by [&var].;
 
 %mend dupcheck;
 
@@ -248,8 +250,8 @@ data _null_;
    by usubjid aestdtc;
    retain lastseq;
    if first.usubjid then call missing(lastseq);
-   if not (aeseq >= lastseq) then put 
-      'W' 'ARNING: records are out of order: ' / usubjid= / lastseq= / aeseq= / ;      
+   if not (aeseq >= lastseq) then  
+      put 'W' 'ARNING: records are out of order: ' / usubjid= / lastseq= / aeseq= / ;      
    lastseq = aeseq;
 run;
 ```
