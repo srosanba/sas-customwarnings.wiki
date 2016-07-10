@@ -263,3 +263,4 @@ run;
 
 Note the use of the `/` character in this `put` statement. This character acts as a hard return in the log, putting the various text and variable values on separate lines. This can help with readability.
 
+Next page: [Minutiae](https://github.com/RhoInc/sas-customwarnings/wiki/Minutiae)
