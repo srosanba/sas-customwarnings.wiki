@@ -33,3 +33,5 @@ The `/` character will not produce a line break in a macro `%put` statement. You
 %if %nrbquote(&param1) eq %str() ...;
 ```
 As a rule of thumb, it is advisable to use `%nrbqoute` and `%str` on either side of your operator in a maro `%if` expression. These are generally overkill with simple values of `&param1`, but the minute someone throws a special character at you (`-`, `%`, `&`, etc.) you'll wish you had put the `%nrbquote` in from the start. 
+
+Next page: [Six of One...](https://github.com/srosanba/sas-customwarnings/wiki/Six%20of%20One...)
