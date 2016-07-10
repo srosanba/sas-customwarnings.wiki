@@ -196,17 +196,22 @@ Writing macros robust enough to handle **any** type of data is often quite diffi
 %macro char2iso(dateVar);
 
    if &dateVar. ne '' then do ;
+
       %*--- write W@RNING if any non-digit characters ---;
       if compress(&dateVar., '', 'kd') ne &dateVar. then
          put "WAR" "NING: Character date in &dateVar. contains non-digit characters " &dateVar.= ;
+
       %*--- full date case ---;
       else if length(&dateVar.) eq 8 then 
          &outVar. = put(input(&dateVar., YYMMDD8.), IS8601DA10.) ;
+
       %*--- write W@RNING if unexpected length ---;
       else if length(&dateVar.) not in (4, 6) then
          put "WAR" "NING: Character date in &dateVar. has unexpected length " &dateVar.= ;
+
       %*--- year (lenght 4) and year/month (length 6) cases ---;
       else &outVar. = catX('-', subStrN(&dateVar., 1, 4), subStrN(&dateVar., 5, 2)) ;
+
    end ;
 
 %mend char2iso;
